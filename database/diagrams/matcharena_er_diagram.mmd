@@ -1,0 +1,65 @@
+erDiagram
+    Player ||--o{ MatchmakingQueue : "joins"
+    Player ||--o{ MatchParticipant : "participates in"
+    Matche ||--o{ MatchParticipant : "contains"
+    Matche ||--o{ MatchResult : "produces"
+    Player ||--o{ LeaderboardEntry : "ranked in"
+
+    Player {
+        int PlayerID PK
+        varchar(50) Username UK
+        varchar(20) Region
+        int SkillRating DEFAULT 1000
+        varchar(20) Status DEFAULT 'Offline'
+    }
+
+    MatchmakingQueue {
+        bigint QueueEntryID PK
+        int PlayerID FK
+        varchar(20) Region
+        int SkillRating
+        datetime(6) JoinedAt
+        varchar(20) Status DEFAULT 'Waiting'
+    }
+
+    Matche {
+        int MatchID PK
+        varchar(20) Region
+        datetime(6) FormedAt
+        varchar(20) Status DEFAULT 'InProgress'
+    }
+
+    MatchParticipant {
+        int ParticipantID PK
+        int MatchID FK
+        int PlayerID FK
+        int Team
+    }
+
+    MatchResult {
+        int ResultID PK
+        int MatchID FK
+        int WinningTeam
+        datetime(6) RecordedAt
+    }
+
+    LeaderboardEntry {
+        int EntryID PK
+        int PlayerID FK
+        int SkillRating
+        datetime(6) UpdatedAt
+    }
+
+%%{
+    init: {
+        'theme': 'base',
+        'themeVariables': {
+            'primaryColor': '#007acc',
+            'primaryTextColor': '#fff',
+            'primaryBorderColor': '#005a9e',
+            'lineColor': '#333',
+            'secondaryColor': '#006400',
+            'tertiaryColor': '#c00000'
+        }
+    }
+}%%
