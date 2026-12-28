@@ -1,16 +1,7 @@
-IF DB_ID(N'MatchArenaDB') IS NULL
-    CREATE DATABASE MatchArenaDB COLLATE Latin1_General_100_CI_AI_SC;
+CREATE DATABASE MatchArenaDB COLLATE Latin1_General_100_CI_AI_SC;
 GO
 
 USE MatchArenaDB;
-GO
-
-DROP TABLE IF EXISTS dbo.MatchResult;
-DROP TABLE IF EXISTS dbo.MatchParticipant;
-DROP TABLE IF EXISTS dbo.LeaderboardEntry;
-DROP TABLE IF EXISTS dbo.MatchmakingQueue;
-DROP TABLE IF EXISTS dbo.Matche;
-DROP TABLE IF EXISTS dbo.Player;
 GO
 
 CREATE TABLE dbo.Player (
